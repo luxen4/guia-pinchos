@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bar La Plaza</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1 id="nombre-bar">Cargando bar...</h1>
+    <p id="direccion"></p>
+  </header>
+
+  <section>
+    <h2>🍢 Pinchos</h2>
+    <div id="lista-pinchos" class="grid"></div>
+  </section>
+
+<script>
+async function cargarBar() {
+  // Ejemplo: bar.html?id=1
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  const res = await fetch(`/api/bares/${id}`);
+  const bar = await res.json();
+
+  document.getElementById("nombre-bar").textContent = bar.nombre;
+  document.getElementById("direccion").textContent = bar.direccion;
+
+  const contenedor = document.getElementById("lista-pinchos");
+
+  bar.pinchos.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+      <img src="${p.imagen}" alt="${p.nombre}">
+      <h3>${p.nombre}</h3>
+      <p>${p.descripcion}</p>
+      <strong>${p.precio} €</strong>
+    `;
+
+    contenedor.appendChild(div);
+  });
+}
+
+cargarBar();
+</script>
+
+</body>
+</html>

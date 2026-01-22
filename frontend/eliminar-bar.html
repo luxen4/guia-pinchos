@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliminar Bar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="w-full max-w-2xl bg-white p-6 rounded-lg shadow">
+
+    <h1 class="text-2xl font-bold text-red-600 mb-4">
+      🗑️ Eliminar bar
+    </h1>
+
+    <p class="mb-4 text-gray-700">
+      Introduce el ID del bar que deseas eliminar o selecciona de la lista:
+    </p>
+
+    <div class="space-y-4">
+
+      <input id="barId"
+             class="w-full border p-2 rounded"
+             placeholder="ID del bar"
+             type="number">
+
+      <button id="eliminarBtn"
+              class="w-full bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+        Eliminar Bar
+      </button>
+
+      <p id="msg" class="text-sm mt-2"></p>
+    </div>
+
+    <hr class="my-6">
+
+    <h2 class="text-xl font-semibold text-gray-700 mb-2">Lista de bares</h2>
+    <div id="listaBares" class="space-y-2 max-h-64 overflow-y-auto border p-2 rounded bg-gray-50"></div>
+
+  </div>
+
+<script>
+const listaBaresDiv = document.getElementById("listaBares");
+const msg = document.getElementById("msg");
+
+// Función para cargar los bares existentes
+async function cargarBares() {
+  try {
+    const res = await fetch("http://localhost:3000/api/bares");
+    const bares = await res.json();
+
+    listaBaresDiv.innerHTML = "";
+
+    if (!bares || bares.length === 0) {
+      listaBaresDiv.innerHTML = "No hay bares registrados.";
+      return;
+    }
+
+    bares.forEach(bar => {
+      const div = document.createElement("div");
+      div.className = "p-2 border rounded bg-gray-100 hover:bg-gray-200 cursor-pointer";
+      div.textContent = `ID: ${bar.id} - ${bar.nombre} (${bar.direccion}, ${bar.ciudad})`;
+
+      // Al hacer click en un bar, coloca su ID en el input
+      div.addEventListener("click", () => {
+        document.getElementById("barId").value = bar.id;
+      });
+
+      listaBaresDiv.appendChild(div);
+    });
+
+  } catch (error) {
+    console.error(error);
+    listaBaresDiv.innerHTML = "❌ No se pudo cargar la lista de bares";
+  }
+}
+
+// Llamar al cargar la página
+cargarBares();
+
+// Botón eliminar
+document.getElementById("eliminarBtn").addEventListener("click", async () => {
+  const barId = document.getElementById("barId").value.trim();
+  if (!barId) {
+    msg.textContent = "❌ Debes ingresar un ID";
+    msg.className = "text-sm mt-2 text-red-600";
+    return;
+  }
+
+  msg.textContent = "⏳ Eliminando bar...";
+  msg.className = "text-sm mt-2 text-gray-600";
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/bares/${barId}`, {
+      method: "DELETE"
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+      msg.textContent = `✅ Bar eliminado correctamente`;
+      msg.className = "text-sm mt-2 text-green-600 font-semibold";
+      document.getElementById("barId").value = "";
+      cargarBares();
+    } else {
+      msg.textContent = `❌ Error: ${data.error || "No se pudo eliminar"}`;
+      msg.className = "text-sm mt-2 text-red-600";
+    }
+
+  } catch (error) {
+    console.error(error);
+    msg.textContent = "❌ No se pudo conectar con el servidor";
+    msg.className = "text-sm mt-2 text-red-600";
+  }
+});
+</script>
+
+</body>
+</html>
