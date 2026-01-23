@@ -1,40 +1,35 @@
-/*const sqlite3 = require("sqlite3").verbose();
-const path = require("path");
-
-const dbPath = path.join(__dirname, "pinchos.db");
-
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error("Error al conectar SQLite", err);
-  } else {
-    console.log("SQLite conectado correctamente");
-  }
-});*/
-
-
-
 const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
+const fs = require("fs");
 
-const dbPath = path.join(__dirname, "..", "data", "database.sqlite");
+// Render usa PORT → podemos detectarlo
+const isRender = !!process.env.PORT;
+
+// Ruta de la base de datos
+const dbDir = isRender
+  ? path.join(__dirname, "..", "data")
+  : __dirname;
+
+if (!fs.existsSync(dbDir)) {
+  fs.mkdirSync(dbDir, { recursive: true });
+}
+
+const dbPath = isRender
+  ? path.join(dbDir, "database.sqlite")
+  : path.join(dbDir, "pinchos.db");
+
+console.log("📦 Ruta BD:", dbPath);
 
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
-    console.error("❌ Error abriendo la BD:", err.message);
+    console.error("❌ Error al abrir SQLite:", err.message);
+    process.exit(1); // ⛔ para ver el error claro
   } else {
-    console.log("✅ Base de datos SQLite conectada");
+    console.log("✅ SQLite conectado");
   }
 });
 
-
-
-
-
-
-
-
-
-
+// Crear tablas
 db.serialize(() => {
   db.run(`
     CREATE TABLE IF NOT EXISTS bares (
