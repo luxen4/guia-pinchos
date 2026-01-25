@@ -1,20 +1,27 @@
 {
-  "name": "backend",
+  "name": "guia-pinchos-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Backend API para la guía de pinchos",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
-  "keywords": [],
+  "keywords": [
+    "pinchos",
+    "bares",
+    "mongodb",
+    "express",
+    "api"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1",
-    "mongoose": "^9.1.4",
-    "sqlite3": "^5.1.7"
+    "cors": "^2.8.6",
+    "express": "^4.19.2",
+    "mongoose": "^8.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
   }
 }
