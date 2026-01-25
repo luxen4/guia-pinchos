@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+/*const mongoose = require('mongoose');
 const Bar = require('./models/bar');
 const Pincho = require('./models/pincho');
 
@@ -8,6 +8,21 @@ mongoose.connect('mongodb://127.0.0.1:27017/ruta-pinchos')
     return crearDatos();
   })
   .catch(err => console.error('❌ Error al conectar MongoDB:', err));
+*/
+
+require('dotenv').config();
+const mongoose = require('mongoose');
+const Bar = require('./models/bar');
+const Pincho = require('./models/pincho');
+
+mongoose.connect(process.env.MONGO_URL)
+  .then(() => {
+    console.log('✅ MongoDB Atlas conectado para prueba');
+    return crearDatos();
+  })
+  .catch(err => console.error('❌ Error al conectar MongoDB:', err));
+
+
 
 async function crearDatos() {
   try {
