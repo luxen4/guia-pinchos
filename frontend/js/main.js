@@ -81,6 +81,15 @@ async function cargarBares() {
 
   } catch (error) {
     console.error('❌ Error cargando bares:', error);
+
+  alert(
+    '❌ Error cargando bares 😢\n\n' +
+    'No se pudo conectar con el servidor.\n' +
+    '¿Está encendido el backend?\n' +
+    '¿Estás en la misma WiFi que el PC?\n\n' +
+    'Detalle técnico:\n' + error.message
+  );
+
     document.getElementById('bares').innerHTML = `<p class="text-red-500 col-span-full text-center">Error cargando bares 😢</p>`;
   }
 }
