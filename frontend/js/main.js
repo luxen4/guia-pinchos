@@ -24,15 +24,26 @@ async function cargarBares() {
       card.className = 'bg-white rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer';
       
       // Card del bar con botón desplegable
-      card.innerHTML = `
-        <h3 class="text-lg font-semibold text-emerald-700">${bar.nombre}</h3>
-        <p class="text-sm text-gray-600">${bar.direccion}</p>
-        <p class="text-sm text-gray-500">${bar.ciudad}</p>
-        <button class="mt-2 text-sm text-emerald-600 hover:underline" data-barid="${bar._id}">
-          Mostrar pinchos ▼
-        </button>
-        <div class="pinchos mt-4 hidden"></div>
-      `;
+card.innerHTML = `
+  <img 
+    src="${bar.imagen || 'https://via.placeholder.com/400x200?text=Bar'}" 
+    alt="Imagen de ${bar.nombre}"
+    class="w-full h-40 object-cover rounded-lg mb-3"
+  >
+
+  <h3 class="text-lg font-semibold text-emerald-700">${bar.nombre}</h3>
+  <p class="text-sm text-gray-600">${bar.direccion}</p>
+  <p class="text-sm text-gray-500">${bar.ciudad}</p>
+
+  <button 
+    class="mt-2 text-sm text-emerald-600 hover:underline"
+    data-barid="${bar._id}">
+    Mostrar pinchos ▼
+  </button>
+
+  <div class="pinchos mt-4 hidden"></div>
+`;
+
 
       const boton = card.querySelector('button');
       const pinchosDiv = card.querySelector('.pinchos');

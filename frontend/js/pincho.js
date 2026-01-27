@@ -20,10 +20,21 @@ async function cargarPincho(id) {
     const p = await res.json();
 
     contenedor.innerHTML = `
-      <h2 class="text-2xl font-bold text-emerald-700 mb-2">${p.nombre}</h2>
-      <p class="text-gray-600 mb-2">${p.descripcion}</p>
-      <p class="font-semibold mb-2">Precio: €${p.precio}</p>
-      ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" class="rounded shadow">` : ''}
+      <div class="flex flex-col md:flex-row items-start mb-4 p-4 border rounded shadow">
+        <!-- Imagen a la izquierda -->
+        ${p.imagen ? `
+        <img src="${p.imagen}" alt="${p.nombre}" class="w-full md:w-48 rounded shadow mb-2 md:mb-0 md:mr-4">
+        ` : ''}
+
+        <!-- Descripción a la derecha -->
+        <div class="flex-1">
+          <h2 class="text-2xl font-bold text-emerald-700 mb-2">${p.nombre}</h2>
+          <p class="font-semibold mb-2">Precio: €${p.precio}</p>
+          <p class="text-gray-600">${p.descripcion}</p>
+        </div>
+      </div>
+
+      <!-- Información del bar -->
       <p class="mt-4 text-sm text-gray-500">Bar: ${p.bar.nombre}</p>
       <p class="text-sm text-gray-500">${p.bar.direccion}, ${p.bar.ciudad}</p>
     `;

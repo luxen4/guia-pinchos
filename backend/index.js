@@ -10,10 +10,24 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Conexión a Atlas
-mongoose.connect(process.env.MONGO_URL)
-  .then(() => console.log('✅ MongoDB Atlas conectado'))
-  .catch(err => console.error('❌ Error al conectar MongoDB:', err));
+// Detectar si estamos en producción
+// Render y otras plataformas suelen poner process.env.NODE_ENV = 'production'
+// Localmente suele estar undefined o 'development'
+const isProduction = process.env.NODE_ENV === 'production';
+
+// Elegir la URL según el entorno
+const mongoURL = isProduction 
+  ? process.env.MONGO_URL      // Atlas / producción
+  : process.env.MONGO_URL_LOCAL; // Local
+
+// Conexión a MongoDB
+mongoose.connect(mongoURL, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
+.then(() => console.log(`✅ MongoDB conectado (${isProduction ? 'producción' : 'local'})`))
+.catch(err => console.error('❌ Error al conectar MongoDB:', err));
+
 
 // Rutas
 app.use('/api/bares', baresRouter);
