@@ -1,5 +1,5 @@
-const API_BARES = 'http://localhost:3000/api/bares';
-const API_PINCHOS = 'http://localhost:3000/api/pinchos';
+const API_BARES = 'http://192.168.0.101:3000/api/bares';
+const API_PINCHOS = 'http://192.168.0.101:3000/api/pinchos';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarBares();
