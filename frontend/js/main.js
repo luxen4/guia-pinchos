@@ -1,10 +1,5 @@
-/*const API_BARES = 'http://localhost:3000/api/bares';
-const API_PINCHOS = 'http://localhost:3000/api/pinchos';*/
-
-const API_BARES = 'https://guia-pinchos.onrender.com/api/bares';
-const API_PINCHOS = 'https:/guia-pinchos.onrender.com/api/pinchos';
-
-
+const API_BARES = 'http://localhost:3000/api/bares';
+const API_PINCHOS = 'http://localhost:3000/api/pinchos';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarBares();
